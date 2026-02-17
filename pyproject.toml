@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-server-paystack"
+version = "0.1.0"
+description = "MCP server for Paystack — accept payments, verify transactions, manage customers, and more through AI assistants."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{ name = "TRINITY-21" }]
+keywords = ["mcp", "paystack", "payments", "africa", "fintech", "claude", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+mcp-server-paystack = "mcp_server_paystack.server:main"
+
+[project.urls]
+Homepage = "https://github.com/TRINITY-21/mcp-server-paystack"
+Source = "https://github.com/TRINITY-21/mcp-server-paystack"
+Issues = "https://github.com/TRINITY-21/mcp-server-paystack/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server_paystack"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
